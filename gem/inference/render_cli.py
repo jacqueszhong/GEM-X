@@ -38,7 +38,12 @@ def main(argv=None):
         type=int,
         help="Override width; defaults to source width for overlay, 1280 for world",
     )
-    parser.add_argument("--backend", choices=("software", "egl"), default="software")
+    parser.add_argument(
+        "--backend",
+        choices=("software", "egl", "moderngl"),
+        help="Mesh renderer: Open3D with Mesa EGL, Open3D with caller-selected EGL, or GPU "
+        "OpenGL through moderngl. Default: software on Linux; moderngl elsewhere when installed",
+    )
     args = parser.parse_args(argv)
 
     import torch

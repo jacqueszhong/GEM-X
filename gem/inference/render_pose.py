@@ -88,7 +88,7 @@ def _composite(renderer, image, record, topology, variant, *, size=None):
 
 
 def render_pose(
-    result, output_dir, *, source=None, width=None, backend="software", variant=None, progress=None
+    result, output_dir, *, source=None, width=None, backend=None, variant=None, progress=None
 ):
     """Export image/video overlays directly from stored Pose geometry.
 

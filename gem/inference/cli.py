@@ -27,7 +27,12 @@ def add_motion_output_options(parser):
     parser.add_argument(
         "--render-width", type=int, help="Override source-size overlay / 1280px world output"
     )
-    parser.add_argument("--render-backend", choices=("software", "egl"), default="software")
+    parser.add_argument(
+        "--render-backend",
+        choices=("software", "egl", "moderngl"),
+        help="Mesh renderer: Open3D with Mesa EGL, Open3D with caller-selected EGL, or GPU "
+        "OpenGL through moderngl. Default: software on Linux; moderngl elsewhere when installed",
+    )
     parser.add_argument("--source-video", help="Source path override for rendering cached results")
 
 

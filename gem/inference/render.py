@@ -164,7 +164,7 @@ def render_motion(
     views=("overlay", "world"),
     source_video=None,
     width=None,
-    backend="software",
+    backend=None,
     chunk_size=32,
     variant=None,
     progress=None,
@@ -176,7 +176,7 @@ def render_motion(
     for overlays; world-only export requires neither. Optional visualization
     correctives affect the mesh surface, not the predicted motion or contacts.
     """
-    from gem.common.rendering import MotionMeshRenderer
+    from gem.common.rendering import DEFAULT_RENDER_BACKEND, MotionMeshRenderer
     from gem.motion.geometry import MotionGeometry
     from gem.motion.postprocess.api import ieee_geometry
 
@@ -194,6 +194,7 @@ def render_motion(
         raise ValueError("Render width must be an even integer of at least 64 pixels")
     if not views or any(view not in ("overlay", "world") for view in views):
         raise ValueError("Render views must contain overlay and/or world")
+    backend = backend or DEFAULT_RENDER_BACKEND
     fps = prediction_fps(result)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

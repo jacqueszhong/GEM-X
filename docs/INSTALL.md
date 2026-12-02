@@ -103,6 +103,13 @@ Mesh rendering is supported on **Linux x86-64 with Open3D 0.19.0**, installed by
 the `render` extra. Other Open3D versions, including 0.20, are unsupported and
 rejected by the mesh renderer. Base Pose/Motion inference does not require Open3D.
 
+On **Windows** (and other platforms where Open3D 0.19 has no headless context),
+install `moderngl` with `pip install -e '.[render-gl]'`; it then becomes the default
+mesh backend there (`--backend moderngl`, or `--render-backend moderngl` for
+`gem-infer`). It renders smooth-shaded, multisampled meshes on the GPU in a
+windowless OpenGL 3.3 context, with no Open3D or EGL requirement; on an RTX 4070
+laptop a 1080p overlay frame takes about 25 ms.
+
 Calibrated Hand source-camera skeleton overlays use OpenCV from the base package
 and do not create an Open3D context. See
 [Pose overlays](DEMO.md#render-saved-pose) for the applicable camera paths.

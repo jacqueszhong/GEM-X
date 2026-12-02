@@ -701,8 +701,9 @@ gem-render --task body --input processed.pt --variant postprocessed \
 | `--views overlay world` | Default: write `overlay.mp4`, `world.mp4`, and `render.json` |
 | `--views overlay` or `--views world` | Render one view |
 | `--width N` | Override source-size overlay and 1280-pixel-wide world output; use an even width of at least 64 |
-| `--backend software` | Default Mesa EGL backend |
-| `--backend egl` | Use the caller's EGL configuration |
+| `--backend software` | Open3D with Mesa EGL; default on Linux |
+| `--backend egl` | Open3D with the caller's EGL configuration |
+| `--backend moderngl` | GPU OpenGL in a windowless context; needs `pip install -e '.[render-gl]'`; default on Windows and macOS when installed |
 | `--device` | Select SOMA geometry compute device, independently of the renderer |
 
 Overlays use saved camera-space parameters and `conditions.K_fullimg` with an
