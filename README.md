@@ -133,8 +133,8 @@ uv pip install -e third_party/soma-retargeter
 uv pip check                     # expect: All installed packages are compatible
 ```
 
-System packages for video I/O and headless rendering (Debian/Ubuntu):
-`sudo apt-get install ffmpeg libegl-mesa0 libgl1-mesa-dri`.
+Video I/O uses the ffmpeg bundled with `imageio-ffmpeg` (no system install). System
+packages for headless rendering (Debian/Ubuntu): `sudo apt-get install libegl-mesa0 libgl1-mesa-dri`.
 
 Set this in every shell that runs `gem-infer` or `gem-render`. The upstream docs only
 mention it for Docker and conda/NGC, but it is what makes the explicit IEEE precision

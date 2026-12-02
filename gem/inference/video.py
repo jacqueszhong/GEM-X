@@ -13,6 +13,21 @@ import cv2
 import numpy as np
 
 
+def ffmpeg_executable():
+    """Path to the ffmpeg binary bundled with imageio-ffmpeg.
+
+    A bundled binary needs no system install and is not resolved through PATH,
+    where endpoint security can hold a freshly found ffmpeg for minutes.
+    ``IMAGEIO_FFMPEG_EXE`` overrides it; without a bundled binary for this
+    platform, imageio-ffmpeg falls back to a system ffmpeg.
+    """
+    try:
+        import imageio_ffmpeg
+    except ImportError:  # Environments installed before imageio-ffmpeg was required.
+        return "ffmpeg"
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 class VideoFrames(Sequence[np.ndarray]):
     """Read RGB uint8 frames without retaining the decoded video in memory.
 
@@ -123,7 +138,7 @@ def normalize_video(input_path, output_path, *, start=0.0, duration=None):
         raise ValueError("Requested video interval extends beyond the end of the source")
     target_path.parent.mkdir(parents=True, exist_ok=True)
     command = [
-        "ffmpeg",
+        ffmpeg_executable(),
         "-hide_banner",
         "-loglevel",
         "error",

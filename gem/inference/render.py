@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from .timing import prediction_fps
-from .video import VideoFrames, normalize_video
+from .video import VideoFrames, ffmpeg_executable, normalize_video
 
 
 def world_view(minimum, maximum, first_root, width, height):
@@ -75,7 +75,7 @@ class RGBVideoWriter:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.process = subprocess.Popen(
             [
-                "ffmpeg",
+                ffmpeg_executable(),
                 "-hide_banner",
                 "-loglevel",
                 "error",

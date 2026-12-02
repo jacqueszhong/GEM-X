@@ -52,12 +52,9 @@ Its `--detector-device` defaults to `cpu`; Motion uses `detector.device` in its
 configuration. Pose and Motion execution follow `--device` independently.
 Supplied Pose boxes bypass detection and do not require the `video` extra.
 
-Automatic `motion-video --task body` requires the `ffmpeg` executable on PATH.
-On Debian/Ubuntu, install FFmpeg with:
-
-```bash
-sudo apt-get install ffmpeg
-```
+Automatic `motion-video --task body` normalizes video with the ffmpeg binary
+bundled by the `imageio-ffmpeg` dependency, so no system FFmpeg is needed. Set
+`IMAGEIO_FFMPEG_EXE` to use a different ffmpeg executable.
 
 Automatic hand boxes require a local `hand_detector.onnx` from
 [nvidia/RT-DETR-Hand-Detector-v1](https://huggingface.co/nvidia/RT-DETR-Hand-Detector-v1), obtained under its applicable terms and supplied
@@ -110,11 +107,11 @@ Calibrated Hand source-camera skeleton overlays use OpenCV from the base package
 and do not create an Open3D context. See
 [Pose overlays](DEMO.md#render-saved-pose) for the applicable camera paths.
 
-Video export requires the system `ffmpeg` executable. On headless Debian/Ubuntu,
-the default `software` mesh backend uses Mesa EGL with Open3D 0.19:
+Video export uses the same bundled ffmpeg. On headless Debian/Ubuntu, the
+default `software` mesh backend uses Mesa EGL with Open3D 0.19:
 
 ```bash
-sudo apt-get install ffmpeg libegl-mesa0 libgl1-mesa-dri
+sudo apt-get install libegl-mesa0 libgl1-mesa-dri
 ```
 
 The default `software` backend selects Mesa's GLVND vendor file
